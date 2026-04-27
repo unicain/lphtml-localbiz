@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Única Inteligência | Estrutura Digital para Negócios Locais</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepSpace: '#020617',
+                        cardBg: '#0F172A',
+                        electricBlue: '#3B82F6',
+                        emerald: '#10B981',
+                        amberGold: '#F59E0B',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+            transform: scale(1.02);
+        }
+
+        .premium-border {
+            position: relative;
+            background: #0F172A;
+            z-index: 1;
+        }
+
+        .premium-border::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #3B82F6, #10B981, #F59E0B, #3B82F6);
+            z-index: -1;
+            border-radius: 1.5rem;
+            animation: borderRotate 4s linear infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes borderRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .whatsapp-pulse {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+        .logo-img {
+            max-height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Header / Nav -->
+    <nav class="fixed w-full z-50 top-0 bg-deepSpace/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Logotipo oficial -->
+                <img src="https://drive.google.com/thumbnail?id=17uwvGbMHXmlj0nxgmeO4VDsTVoKP5oAP&sz=w500" alt="Logotipo Única Inteligência" class="logo-img">
+                <span class="font-heading font-black text-xl tracking-tighter uppercase hidden sm:inline-block">Única <span class="text-electricBlue">Inteligência</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#solucao" class="hover:text-white transition-colors">Método</a>
+                <a href="#planos" class="hover:text-white transition-colors">Planos</a>
+                <a href="#faq" class="hover:text-white transition-colors">Dúvidas</a>
+                <a href="https://wa.me/5551981868150" target="_blank" class="bg-emerald text-white px-5 py-2.5 rounded-full btn-glow font-bold flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Falar com Especialista
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section: Hero -->
+    <section class="relative min-h-screen pt-32 pb-20 px-6 flex items-center overflow-hidden hero-gradient">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <span class="inline-block py-1 px-3 rounded-full bg-electricBlue/10 border border-electricBlue/20 text-electricBlue text-xs font-bold tracking-widest mb-6 hero-reveal">PRESENÇA DIGITAL 2025</span>
+                <h1 class="font-heading font-black text-4xl lg:text-6xl leading-[1.1] mb-6 hero-reveal">
+                    Seu negócio não precisa só estar online. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-electricBlue to-emerald">Ele precisa gerar lucro.</span>
+                </h1>
+                <p class="text-slate-400 text-lg lg:text-xl mb-10 max-w-xl hero-reveal">
+                    Transformamos sua presença digital em uma máquina automática de atração de clientes via Google e WhatsApp. Estrutura profissional para quem busca escala.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 hero-reveal">
+                    <a href="https://wa.me/5551981868150" target="_blank" class="bg-emerald text-white text-center px-8 py-4 rounded-xl text-lg font-bold btn-glow flex items-center justify-center gap-3">
+                        QUERO MAIS CLIENTES AGORA
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <div class="flex items-center gap-3 px-4">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full border-2 border-deepSpace bg-slate-800"></div>
+                            <div class="w-8 h-8 rounded-full border-2 border-deepSpace bg-slate-700"></div>
+                            <div class="w-8 h-8 rounded-full border-2 border-deepSpace bg-slate-600"></div>
+                        </div>
+                        <span class="text-xs text-slate-500 font-medium">+150 empresas estruturadas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mockup 3D via SVG/CSS -->
+            <div class="relative flex justify-center items-center hero-reveal">
+                <div class="relative w-72 h-[580px] bg-slate-900 border-[8px] border-slate-800 rounded-[3rem] shadow-2xl overflow-hidden">
+                    <!-- Screen Content -->
+                    <div class="bg-deepSpace h-full w-full p-4">
+                        <div class="h-6 w-32 bg-slate-800 rounded-full mx-auto mb-6"></div>
+                        <!-- Notificação -->
+                        <div class="bg-emerald/20 border border-emerald/30 p-3 rounded-2xl mb-4 animate-bounce">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="check-circle" class="text-emerald w-5 h-5"></i>
+                                <div>
+                                    <p class="text-[10px] text-emerald font-bold uppercase">Nova Venda</p>
+                                    <p class="text-xs font-semibold">Cliente via WhatsApp</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Google Review -->
+                        <div class="bg-white/5 border border-white/10 p-3 rounded-2xl">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-6 h-6 bg-amberGold rounded-full flex items-center justify-center text-[10px]">G</div>
+                                <span class="text-[10px] font-bold">Google Meu Negócio</span>
+                            </div>
+                            <div class="flex text-amberGold gap-0.5 mb-1">
+                                <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                                <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                                <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                                <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                                <i data-lucide="star" class="fill-current w-3 h-3"></i>
+                            </div>
+                            <p class="text-[10px] text-slate-400 italic">"Melhor atendimento da região!"</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ambient Orbs -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-electricBlue/20 rounded-full blur-[80px]"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald/10 rounded-full blur-[80px]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: O Problema (Bento Grid) -->
+    <section class="py-24 px-6 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-emerald font-bold tracking-widest text-sm uppercase">O Diagnóstico</span>
+                <h2 class="font-heading font-black text-3xl lg:text-5xl mt-4">Você pode estar perdendo <span class="text-slate-500">clientes todos os dias</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-3xl reveal">
+                    <div class="w-14 h-14 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="eye-off" class="text-red-500 w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Invisibilidade Digital</h3>
+                    <p class="text-slate-400 leading-relaxed">Quando alguém procura pelo seu serviço ou produto no Google, sua empresa simplesmente não aparece. Você não existe para quem quer comprar.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl reveal">
+                    <div class="w-14 h-14 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield-alert" class="text-red-500 w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Falta de Autoridade</h3>
+                    <p class="text-slate-400 leading-relaxed">Um site amador ou a falta de um passa insegurança. O cliente moderno confia no que vê. Se a sua imagem é pobre, o seu valor percebido cai.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl reveal">
+                    <div class="w-14 h-14 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="timer" class="text-red-500 w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Silêncio Mortal</h3>
+                    <p class="text-slate-400 leading-relaxed">A demora em responder no WhatsApp mata a venda em minutos. Sem automação, seu negócio depende da sua disponibilidade total.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: A Solução (Método 360) -->
+    <section id="solucao" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-electricBlue font-bold tracking-widest text-sm uppercase">O Método Única</span>
+                    <h2 class="font-heading font-black text-3xl lg:text-5xl mt-4 mb-8">Estruturamos seu negócio em <span class="text-electricBlue">3 etapas fundamentais</span></h2>
+                    
+                    <div class="space-y-12 relative before:absolute before:left-7 before:top-0 before:bottom-0 before:w-0.5 before:bg-slate-800">
+                        <div class="relative pl-20 group">
+                            <div class="absolute left-0 w-14 h-14 bg-cardBg border border-white/10 rounded-full flex items-center justify-center z-10 group-hover:border-electricBlue transition-colors">
+                                <span class="text-electricBlue font-bold">01</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">VISIBILIDADE (Google Maps)</h4>
+                            <p class="text-slate-400">Colocamos você no radar. Otimização completa do seu perfil para aparecer para quem está pronto para contratar agora.</p>
+                        </div>
+                        <div class="relative pl-20 group">
+                            <div class="absolute left-0 w-14 h-14 bg-cardBg border border-white/10 rounded-full flex items-center justify-center z-10 group-hover:border-emerald transition-colors">
+                                <span class="text-emerald font-bold">02</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">CONFIANÇA (Site Premium)</h4>
+                            <p class="text-slate-400">Criamos uma Landing Page de alta conversão. Design limpo, rápido e focado em transformar o visitante em um lead qualificado.</p>
+                        </div>
+                        <div class="relative pl-20 group">
+                            <div class="absolute left-0 w-14 h-14 bg-cardBg border border-white/10 rounded-full flex items-center justify-center z-10 group-hover:border-amberGold transition-colors">
+                                <span class="text-amberGold font-bold">03</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">CONVERSÃO (IA + WhatsApp)</h4>
+                            <p class="text-slate-400">Implementamos automação de resposta. O cliente chama e já recebe as informações, agendando ou comprando sem fricção.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000" alt="Resultados" class="w-full grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Vitrine -->
+    <section class="py-24 px-6 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-heading font-black text-3xl text-center mb-16">Padrão de <span class="text-electricBlue">Excelência Única</span></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden rounded-2xl aspect-video reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bbbda5366392?auto=format&fit=crop&q=80&w=800" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepSpace to-transparent p-6 flex flex-end items-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="font-bold">Dashboard de Performance</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl aspect-video reveal">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepSpace to-transparent p-6 flex flex-end items-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="font-bold">Landing Pages Modernas</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl aspect-video reveal">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=800" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deepSpace to-transparent p-6 flex flex-end items-end opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p class="font-bold">Integração Inteligente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Planos -->
+    <section id="planos" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-heading font-black text-3xl lg:text-5xl mb-6">Escolha como quer começar</h2>
+                <p class="text-slate-400">Investimento único para transformar seu negócio local.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+                <!-- Essencial -->
+                <div class="glass-card p-10 rounded-[2rem] flex flex-col reveal">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-2">ESSENCIAL</h3>
+                        <p class="text-slate-400 text-sm">Para começar do zero e passar a existir online.</p>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-4xl font-heading font-black">R$ 697</span>
+                        <span class="text-slate-500 text-sm">/único</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check" class="text-emerald w-5 h-5"></i>
+                            Google Maps Configurado
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check" class="text-emerald w-5 h-5"></i>
+                            Site Simples (Landing Page)
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check" class="text-emerald w-5 h-5"></i>
+                            Integração básica WhatsApp
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/5551981868150" target="_blank" class="w-full py-4 border border-white/10 rounded-xl font-bold hover:bg-white/5 transition-colors text-center uppercase">Começar Agora</a>
+                </div>
+
+                <!-- Completo -->
+                <div class="premium-border p-10 rounded-[2rem] flex flex-col scale-105 relative reveal shadow-2xl">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-amberGold text-deepSpace font-bold px-4 py-1 rounded-full text-xs uppercase">Mais Escolhido</div>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-2">COMPLETO</h3>
+                        <p class="text-slate-400 text-sm">Para quem quer atrair mais clientes e estruturar o negócio.</p>
+                    </div>
+                    <div class="mb-8 text-amberGold">
+                        <span class="text-5xl font-heading font-black">R$ 1.297</span>
+                        <span class="text-slate-400 text-sm">/único</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-slate-200 font-medium">
+                            <i data-lucide="check" class="text-amberGold w-5 h-5"></i>
+                            Tudo do Essencial
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-200">
+                            <i data-lucide="check" class="text-amberGold w-5 h-5"></i>
+                            Google Maps Otimizado (SEO)
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-200">
+                            <i data-lucide="check" class="text-amberGold w-5 h-5"></i>
+                            Site Profissional de Alta Conversão
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-200">
+                            <i data-lucide="check" class="text-amberGold w-5 h-5"></i>
+                            Estrutura de Atendimento IA
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/5551981868150" target="_blank" class="w-full py-4 bg-amberGold text-deepSpace rounded-xl font-black text-lg hover:brightness-110 transition-all text-center uppercase">Eu Quero Este</a>
+                </div>
+
+                <!-- Automático -->
+                <div class="glass-card p-10 rounded-[2rem] flex flex-col reveal bg-deepSpace">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-2">AUTOMÁTICO</h3>
+                        <p class="text-slate-400 text-sm">Para quem quer o máximo de resultado e escala.</p>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-4xl font-heading font-black text-electricBlue">R$ 2.497</span>
+                        <span class="text-slate-500 text-sm">/único</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check" class="text-electricBlue w-5 h-5"></i>
+                            Integração Total CRM
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check" class="text-electricBlue w-5 h-5"></i>
+                            WhatsApp com Automação e IA
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check" class="text-electricBlue w-5 h-5"></i>
+                            Relatórios Mensais de Escala
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300 italic">
+                            + R$ 197/mês (manutenção)
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/5551981868150" target="_blank" class="w-full py-4 border border-electricBlue/30 text-electricBlue rounded-xl font-bold hover:bg-electricBlue/10 transition-colors text-center uppercase">Quero Automatizar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 px-6 bg-slate-950/50">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-heading font-black text-3xl text-center mb-12">Dúvidas Frequentes</h2>
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex justify-between items-center font-bold" onclick="toggleFaq(this)">
+                        Eu não entendo nada de tecnologia. Vai dar certo?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-slate-400 hidden">
+                        Sim! Nosso foco é entregar o resultado pronto. Você não precisa mexer em nada, nós estruturamos tudo e você só recebe os clientes.
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex justify-between items-center font-bold" onclick="toggleFaq(this)">
+                        Quanto tempo leva para ficar pronto?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-slate-400 hidden">
+                        Nosso prazo médio de entrega para o Plano Completo é de 7 a 10 dias úteis após o envio das informações básicas do seu negócio.
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full p-6 text-left flex justify-between items-center font-bold" onclick="toggleFaq(this)">
+                        E se eu já tiver site ou Google Maps?
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-6 text-slate-400 hidden">
+                        Nós fazemos uma auditoria gratuita e aplicamos nossa metodologia de otimização no que você já tem para aumentar a conversão.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="https://drive.google.com/thumbnail?id=17uwvGbMHXmlj0nxgmeO4VDsTVoKP5oAP&sz=w300" alt="Logotipo Única Inteligência" class="h-8 w-auto">
+                    <span class="font-heading font-black text-lg tracking-tighter uppercase">Única <span class="text-electricBlue">Inteligência</span></span>
+                </div>
+                <p class="text-slate-500 text-sm">© 2025 Única Inteligência. Todos os direitos reservados.</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5551981868150" target="_blank" class="fixed bottom-6 right-6 z-[100] w-16 h-16 bg-emerald rounded-full flex items-center justify-center text-white shadow-2xl whatsapp-pulse md:bottom-10 md:right-10">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <!-- Sticky Mobile CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full p-4 bg-deepSpace/80 backdrop-blur-lg border-t border-white/10 z-[90]">
+        <a href="https://wa.me/5551981868150" target="_blank" class="block w-full py-3 bg-gradient-to-r from-electricBlue to-emerald text-center text-white font-black rounded-xl uppercase">Falar no WhatsApp</a>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        window.onload = () => {
+            // Hero Revelations
+            gsap.from(".hero-reveal", {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+
+            // Scroll Reveal for cards and sections
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((el) => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: "power2.out"
+                });
+            });
+        };
+
+        // FAQ Toggle Logic
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
